@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMind AI - Your AI Sustainability Coach</title>
+  <!-- Link stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Load receipt samples database first -->
+  <script src="receipt_samples.js"></script>
+  <!-- Load application logic -->
+  <script src="app.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-icon">🧠🌱</span>
+          <h1 class="brand-name" data-translate="appName">EcoMind AI</h1>
+        </div>
+        
+        <nav class="nav-menu">
+          <button class="nav-btn active" data-tab="dashboard">
+            <span class="nav-btn-icon">📊</span>
+            <span data-translate="tabDashboard">Dashboard</span>
+          </button>
+          <button class="nav-btn" data-tab="log">
+            <span class="nav-btn-icon">📝</span>
+            <span data-translate="tabLog">Log Activity</span>
+          </button>
+          <button class="nav-btn" data-tab="coach">
+            <span class="nav-btn-icon">💬</span>
+            <span data-translate="tabCoach">AI Coach</span>
+          </button>
+          <button class="nav-btn" data-tab="analytics">
+            <span class="nav-btn-icon">📈</span>
+            <span data-translate="tabAnalytics">Analytics</span>
+          </button>
+          <button class="nav-btn" data-tab="community">
+            <span class="nav-btn-icon">👥</span>
+            <span data-translate="tabCommunity">Community</span>
+          </button>
+          <button class="nav-btn" data-tab="pitch">
+            <span class="nav-btn-icon">🗂️</span>
+            <span data-translate="tabPitch">Pitch Deck</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <!-- Multilingual Selectors -->
+        <div class="lang-selector">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="hi">HI</button>
+          <button class="lang-btn" data-lang="ta">TA</button>
+          <button class="lang-btn" data-lang="bn">BN</button>
+          <button class="lang-btn" data-lang="mr">MR</button>
+        </div>
+        
+        <!-- Low Bandwidth Lite Mode Switch -->
+        <div class="lite-mode-wrapper">
+          <span data-translate="lowBandwidth">Low-Bandwidth Mode</span>
+          <label class="switch">
+            <input type="checkbox" id="lite-mode-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN VIEW AREA -->
+    <main class="main-content">
+      
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="dashboard-page" class="page-view active">
+        <header class="page-header">
+          <h2 class="page-title" data-translate="appName">EcoMind AI Dashboard</h2>
+          <p class="page-subtitle" data-translate="tagline">Your AI Sustainability Coach</p>
+        </header>
+
+        <!-- Stats row -->
+        <div class="hero-stats mb-6">
+          <!-- EcoScore radial ring -->
+          <div class="glass-card stat-card">
+            <div class="score-gauge-container">
+              <svg class="score-svg" width="90" height="90" viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="score-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#10b981" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+                <circle class="score-circle-bg" cx="60" cy="60" r="54" />
+                <circle id="score-ring-progress" class="score-circle-progress" cx="60" cy="60" r="54" stroke-dasharray="339.29" stroke-dashoffset="108" />
+              </svg>
+              <span id="eco-score-val" class="score-text">68</span>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label" data-translate="ecoScoreTitle">Your EcoScore</p>
+              <p class="stat-val">Good <span>(top 32%)</span></p>
+            </div>
+          </div>
+
+          <!-- Total Carbon Saved -->
+          <div class="glass-card stat-card">
+            <div class="stat-icon" style="font-size: 2.25rem;">🌳</div>
+            <div class="stat-info">
+              <p class="stat-label" data-translate="carbonSavedTitle">Carbon Saved</p>
+              <p class="stat-val"><span id="carbon-saved-val">42.5</span> <span>kg CO2</span></p>
+            </div>
+          </div>
+
+          <!-- Active Green Streak -->
+          <div class="glass-card stat-card streak-card">
+            <div id="streak-icon" class="stat-icon">🔥</div>
+            <div class="stat-info">
+              <p class="stat-label" data-translate="streakTitle">Green Streak</p>
+              <p class="stat-val"><span id="streak-val">5</span> <span>days</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left Main Column -->
+          <div class="left-column">
+            <!-- Quick Log Panel -->
+            <div class="glass-card">
+              <h3 class="section-title" data-translate="quickActions">⚡ Quick Log Actions</h3>
+              <div class="quick-log-grid">
+                <button class="quick-log-btn" data-action="bike">
+                  <span>🚲</span>
+                  Bike Commute
+                </button>
+                <button class="quick-log-btn" data-action="vegan">
+                  <span>🥗</span>
+                  Vegan Meal
+                </button>
+                <button class="quick-log-btn" data-action="shower">
+                  <span>💧</span>
+                  Short Shower
+                </button>
+                <button class="quick-log-btn" data-action="lights">
+                  <span>🔌</span>
+                  Turn Off Lights
+                </button>
+              </div>
+            </div>
+
+            <!-- Recent activity logs -->
+            <div class="glass-card">
+              <h3 class="section-title" data-translate="recentLogs">📝 Recent Green Logs</h3>
+              <div id="log-list" class="logs-wrapper">
+                <!-- Javascript will render items here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar Column -->
+          <div class="right-column">
+            <div class="glass-card h-full">
+              <h3 class="section-title" data-translate="recommendations">🎯 AI Recommended Actions</h3>
+              <div id="recommendations-list" class="recommendations-grid flex flex-col gap-4">
+                <!-- Recommendations will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. LOG ACTIVITIES VIEW -->
+      <section id="log-page" class="page-view">
+        <header class="page-header">
+          <h2 class="page-title" data-translate="tabLog">Log Activity</h2>
+          <p class="page-subtitle">Track your environmental choices manually, via smart home, or receipt scanner</p>
+        </header>
+
+        <div class="logging-tabs">
+          <!-- Left: Forms & Utility API -->
+          <div class="left-column">
+            <!-- Manual Log Form -->
+            <div class="glass-card">
+              <h3 class="section-title">✍️ Manual activity logging</h3>
+              
+              <div class="form-group">
+                <label for="log-category">Category</label>
+                <select id="log-category">
+                  <option value="travel">Commute & Travel</option>
+                  <option value="energy">Electricity & Heating</option>
+                  <option value="water">Water usage</option>
+                  <option value="diet">Diet & Meals</option>
+                </select>
+              </div>
+
+              <!-- Travel parameters (Conditional or general fields for simplified simulation) -->
+              <div class="form-group">
+                <label for="log-detail">Activity Detail (e.g. "Rode bike 4 miles", "Vegetarian lunch")</label>
+                <input type="text" id="log-detail" placeholder="Enter what you did...">
+              </div>
+
+              <div class="form-group">
+                <label for="log-impact-approx">Estimated Carbon Saving (approx. kg CO2)</label>
+                <input type="number" id="log-impact-approx" value="1.5" step="0.1">
+              </div>
+
+              <button class="btn-primary w-full" onclick="const cat = document.getElementById('log-category').value; const det = document.getElementById('log-detail').value || 'Eco Activity'; const imp = parseFloat(document.getElementById('log-impact-approx').value) || 1.0; if(det){ window.logActivityFromForm(cat, det, -imp); }">Log Action</button>
+              
+              <script>
+                // Expose manual log call to inline onclick handler safely
+                window.logActivityFromForm = (cat, det, imp) => {
+                  const evt = new CustomEvent("manualLog", { detail: { cat, det, imp } });
+                  document.dispatchEvent(evt);
+                };
+                document.addEventListener("manualLog", (e) => {
+                  // Connects manual entry back to state manager in app.js
+                  // We simulate points based on impact
+                  const points = Math.max(Math.round(Math.abs(e.detail.imp) * 15), 10);
+                  // Trigger state logging
+                  const appLogger = window.logActivity || (() => console.log("Logger not initialized"));
+                  logActivity(e.detail.cat, e.detail.det, e.detail.imp, points);
+                });
+              </script>
+            </div>
+
+            <!-- Smart Utility Sync Card -->
+            <div class="glass-card">
+              <h3 class="section-title">🔌 Smart Utility Sync</h3>
+              <p class="text-sm text-slate-400 mb-4">Automatically retrieve energy data from smart plugs and electric smart meters to calibrate your base household load.</p>
+              <button id="sync-meter-btn" class="btn-primary w-full" data-translate="utilitySyncBtn">Sync Smart Meter</button>
+              <p id="sync-status" class="text-sm mt-3 text-center italic hidden"></p>
+            </div>
+          </div>
+
+          <!-- Right: Receipt Scanner Simulator -->
+          <div class="right-column">
+            <div class="glass-card receipt-scanner-container">
+              <h3 class="section-title" data-translate="receiptScanTitle">📸 AI Receipt Plastic Scanner</h3>
+              
+              <div class="form-group">
+                <label data-translate="selectSample">Select Sample Receipt</label>
+                <select id="receipt-select">
+                  <!-- Javascript will populate option elements here -->
+                </select>
+              </div>
+
+              <label data-translate="uploadReceipt">Raw Receipt Data (Editable for testing custom scans)</label>
+              <div class="receipt-screen-wrapper">
+                <!-- Scanner laser line sweep overlay -->
+                <div class="scanner-laser"></div>
+                <textarea id="receipt-raw-text" class="receipt-raw" spellcheck="false"></textarea>
+              </div>
+
+              <button id="scan-btn" class="btn-primary w-full" data-translate="scanBtn">Scan & Analyze</button>
+              
+              <div id="scan-progress" class="hidden text-center p-4">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-emerald-500 border-r-2 border-transparent mr-3 align-middle"></div>
+                <span class="text-sm text-slate-400 italic align-middle">EcoMind AI is running OCR & extraction algorithms...</span>
+              </div>
+
+              <div id="scan-results" class="hidden border border-slate-700/60 rounded-xl p-4 bg-slate-900/40">
+                <div class="flex justify-between items-center mb-3">
+                  <span class="text-sm font-bold text-slate-300">Scan Sustainability Report</span>
+                  <span id="scan-rating">Excellent</span>
+                </div>
+                
+                <div class="ocr-result-grid mb-4">
+                  <div class="ocr-stat">
+                    <p class="ocr-stat-label">EcoScore</p>
+                    <p id="scan-score" class="ocr-stat-val text-emerald-400">95</p>
+                  </div>
+                  <div class="ocr-stat">
+                    <p class="ocr-stat-label">Plastic</p>
+                    <p id="scan-plastic" class="ocr-stat-val text-amber-400">0g</p>
+                  </div>
+                  <div class="ocr-stat">
+                    <p class="ocr-stat-label">Carbon</p>
+                    <p id="scan-carbon" class="ocr-stat-val text-red-400">1.2 kg</p>
+                  </div>
+                </div>
+
+                <h4 class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-2">Detected Packaging & Carbon Factors</h4>
+                <div id="scan-items-list" class="flex flex-col gap-2">
+                  <!-- Items details -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. AI COACH VIEW -->
+      <section id="coach-page" class="page-view">
+        <header class="page-header">
+          <h2 class="page-title" data-translate="tabCoach">AI Sustainability Coach</h2>
+          <p class="page-subtitle">Type actions to log them automatically, or ask EcoMind for tips to optimize your lifestyle</p>
+        </header>
+
+        <div class="coach-interface">
+          <!-- Chat box area -->
+          <div class="chat-box">
+            <!-- Coach info header -->
+            <div class="chat-header">
+              <span class="coach-avatar">🤖</span>
+              <div>
+                <h4 class="font-bold text-slate-100">EcoMind AI Coach</h4>
+                <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Online • Adaptive Behavior Assistant</span>
+              </div>
+            </div>
+
+            <!-- Messages lists -->
+            <div id="chat-history" class="chat-history">
+              <!-- Seed message loaded by app.js -->
+              <div class="flex justify-start">
+                <div class="max-w-[80%] rounded-2xl px-4 py-3 shadow-md bg-slate-800 text-slate-100 border border-slate-700/60 rounded-bl-none">
+                  Hello! I am EcoMind, your AI Sustainability Coach. Ask me how to improve your EcoScore or describe your daily actions to log them. You can type or click the microphone to speak!
+                </div>
+              </div>
+            </div>
+
+            <!-- Input area -->
+            <div class="chat-input-wrapper">
+              <!-- Voice-logging button with relative pulses -->
+              <button id="voice-btn" class="voice-btn" title="Speak command">
+                🎙️
+                <div class="voice-recording-pulse"></div>
+              </button>
+              <input type="text" id="chat-input" placeholder="Tell EcoMind what you did today...">
+              <button id="send-chat" class="btn-primary" style="padding: 0.75rem 1.25rem;">Send</button>
+            </div>
+          </div>
+
+          <!-- Quick suggestions / cheatsheet sidebar -->
+          <div class="right-column">
+            <div class="glass-card">
+              <h3 class="section-title">💡 What you can say:</h3>
+              <ul class="space-y-3 text-sm text-slate-400">
+                <li class="border-b border-slate-800/80 pb-2">
+                  <p class="font-semibold text-slate-200">Commute Logs:</p>
+                  <span class="italic text-xs font-mono">"I rode my bike 5 miles today"</span>
+                  <br>
+                  <span class="italic text-xs font-mono">"I took the bus to work"</span>
+                </li>
+                <li class="border-b border-slate-800/80 pb-2">
+                  <p class="font-semibold text-slate-200">Water Logs:</p>
+                  <span class="italic text-xs font-mono">"I took a 4 minute short shower"</span>
+                </li>
+                <li class="border-b border-slate-800/80 pb-2">
+                  <p class="font-semibold text-slate-200">Diet Logs:</p>
+                  <span class="italic text-xs font-mono">"I had a vegan lunch"</span>
+                  <br>
+                  <span class="italic text-xs font-mono">"I ate a cheeseburger for dinner"</span>
+                </li>
+                <li>
+                  <p class="font-semibold text-slate-200">Energy Logs:</p>
+                  <span class="italic text-xs font-mono">"I unplugged my chargers"</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ANALYTICS VIEW -->
+      <section id="analytics-page" class="page-view">
+        <header class="page-header">
+          <h2 class="page-title" data-translate="tabAnalytics">Analytics & Carbon Ledger</h2>
+          <p class="page-subtitle">Deep dive into your personal emissions reductions and historical trend lines</p>
+        </header>
+
+        <div class="glass-card mb-6" style="min-height: 300px;">
+          <h3 class="section-title">📉 Weekly Carbon Footprint (kg CO2)</h3>
+          <!-- Canvas parent where JS draws vector SVG chart dynamically -->
+          <div class="w-full" style="height: 240px; position: relative;">
+            <canvas id="analytics-chart" style="display: none;"></canvas>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="glass-card">
+            <h3 class="section-title">📊 Category Share</h3>
+            <div class="flex flex-col gap-4 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-slate-300">🚲 Travel Commute</span>
+                <span class="font-bold text-emerald-400">42% savings share</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                <div class="bg-emerald-500 h-full" style="width: 42%"></div>
+              </div>
+
+              <div class="flex justify-between items-center">
+                <span class="text-slate-300">🥗 Diet & Meat Cuts</span>
+                <span class="font-bold text-teal-400">28% savings share</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                <div class="bg-teal-400 h-full" style="width: 28%"></div>
+              </div>
+
+              <div class="flex justify-between items-center">
+                <span class="text-slate-300">🔌 Energy Efficiency</span>
+                <span class="font-bold text-amber-400">18% savings share</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                <div class="bg-amber-400 h-full" style="width: 18%"></div>
+              </div>
+
+              <div class="flex justify-between items-center">
+                <span class="text-slate-300">💧 Water Conservation</span>
+                <span class="font-bold text-blue-400">12% savings share</span>
+              </div>
+              <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                <div class="bg-blue-400 h-full" style="width: 12%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="section-title">⚖️ Carbon Benchmarks</h3>
+            <ul class="space-y-4 text-sm">
+              <li class="flex justify-between border-b border-slate-800 pb-2">
+                <span class="text-slate-400">Your Annual Rate</span>
+                <span class="font-bold text-slate-100">~3.37 Tonnes CO2</span>
+              </li>
+              <li class="flex justify-between border-b border-slate-800 pb-2">
+                <span class="text-slate-400">National Average</span>
+                <span class="font-bold text-rose-400">~4.50 Tonnes CO2</span>
+              </li>
+              <li class="flex justify-between">
+                <span class="text-slate-400">Net-Zero Target Rate</span>
+                <span class="font-bold text-emerald-400">~2.00 Tonnes CO2</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. COMMUNITY VIEW -->
+      <section id="community-page" class="page-view">
+        <header class="page-header">
+          <h2 class="page-title" data-translate="tabCommunity">Community Arena</h2>
+          <p class="page-subtitle">Join challenges with neighbors and compare progress on the leaderboard</p>
+        </header>
+
+        <div class="community-grid">
+          <!-- Challenges and Leaderboards -->
+          <div class="left-column">
+            <!-- Challenges -->
+            <div class="glass-card">
+              <h3 class="section-title" data-translate="challengesTitle">🏆 Active Challenges</h3>
+              <div id="challenges-list" class="challenges-list">
+                <!-- Javascript renders active challenges -->
+              </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="glass-card">
+              <h3 class="section-title" data-translate="leaderboardTitle">🔥 Neighborhood Leaderboard</h3>
+              <div id="leaderboard-list" class="leaderboard-list">
+                <!-- Javascript renders leaderboard -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges cabinet -->
+          <div class="right-column">
+            <div class="glass-card">
+              <h3 class="section-title" data-translate="badgesTitle">🏅 Unlocked Badges</h3>
+              <div id="badges-list" class="badges-grid">
+                <!-- Javascript renders badges -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PITCH DECK VIEW -->
+      <section id="pitch-page" class="page-view">
+        <header class="page-header">
+          <h2 class="page-title" data-translate="tabPitch">Pitch Deck Presentation</h2>
+          <p class="page-subtitle">Inspect the Stark Tech Ideathon Pitch Presentation for EcoMind AI</p>
+        </header>
+
+        <div class="pitch-deck-container">
+          <!-- Slide frame viewport -->
+          <div id="slide-card" class="slide-viewport">
+            <!-- Loaded dynamically in app.js -->
+          </div>
+
+          <!-- Controls -->
+          <div class="slide-controls">
+            <button id="prev-slide" class="slide-btn">← Previous Slide</button>
+            <span id="slide-num" class="font-display font-bold text-emerald-400">1 / 17</span>
+            <button id="next-slide" class="slide-btn">Next Slide →</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
